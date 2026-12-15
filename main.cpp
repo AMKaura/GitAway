@@ -1,5 +1,7 @@
 #include <iostream>
 #include <ctime>
+//imported to pass commands to terminal
+#include <cstdlib>
 #include <windows.h>
 using namespace std;
 
@@ -19,9 +21,9 @@ int main(){
         */
         if (timePtr->tm_hour == target.tm_hour && timePtr->tm_min == target.tm_min && timePtr->tm_sec == target.tm_sec){
             cout << "Commit Made" << '\n' ;
+            int result = system("git -C \"C:/Users/arhaa/Documents/dummy\" status");
+            cout << result << endl;
             break;
         }
-    }
-    
-    return 0;
+    } return 0;
 }
