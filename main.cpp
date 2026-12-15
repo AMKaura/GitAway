@@ -19,6 +19,7 @@ int main(){
         */
         if (timePtr->tm_hour == target.tm_hour && timePtr->tm_min == target.tm_min && timePtr->tm_sec == target.tm_sec){
             cout << "Commit Made" << '\n' ;
+            break;
         }
     }
     
