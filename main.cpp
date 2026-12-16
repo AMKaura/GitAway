@@ -1,5 +1,8 @@
 #include <iostream>
 #include <ctime>
+//imported to sleep thread after successful run
+#include <chrono>
+#include <thread>
 //imported to pass commands to terminal
 #include <cstdlib>
 #include <windows.h>
@@ -36,6 +39,8 @@ int main(){
 
                 if (pushResult == 0){
                     cout << "Push Successful" << endl;
+                    // Pause for 1 minute after the task completes
+                    std::this_thread::sleep_for(std::chrono::minutes(1));
                 }
                 else{
                     cout << "Push Failed" << endl;
@@ -43,7 +48,7 @@ int main(){
             }
             else{
                 cout << "Commit Failed" << endl;
-            } break;
+            } //break;
         }
     } return 0;
 }
