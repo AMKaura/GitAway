@@ -5,11 +5,9 @@
 #include <thread>
 //imported to pass commands to terminal
 #include <cstdlib>
-#include <windows.h>
 using namespace std;
 
 int main(){
-
     tm target = {};
     cout << "Please enter target commit time" << endl;
     std::cin >> target.tm_hour >> target.tm_min >> target.tm_sec;
@@ -41,12 +39,10 @@ int main(){
                     cout << "Push Successful" << endl;
                     // Pause for 1 minute after the task completes
                     std::this_thread::sleep_for(std::chrono::minutes(1));
-                }
-                else{
+                } else{
                     cout << "Push Failed" << endl;
                 }
-            }
-            else{
+            } else{
                 cout << "Commit Failed" << endl;
             } //break;
         }
