@@ -5,12 +5,17 @@
 #include <thread>
 //imported to pass commands to terminal
 #include <cstdlib>
+// for free console
+#include <windows.h>
 using namespace std;
 
 int main(){
     tm target = {};
     cout << "Please enter target commit time" << endl;
     std::cin >> target.tm_hour >> target.tm_min >> target.tm_sec;
+
+    //bg process-ification
+    FreeConsole();
 
     while(true){
         time_t t = time(NULL);
