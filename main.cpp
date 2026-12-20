@@ -11,7 +11,7 @@ using namespace std;
 
 int main(){
     tm target = {};
-    cout << "Please enter target commit time" << endl;
+    cout << "Please enter target commit time (HH MM SS, 24-hour format):" << endl;
     std::cin >> target.tm_hour >> target.tm_min >> target.tm_sec;
 
     //bg process-ification
