@@ -4,7 +4,8 @@
 
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Status](https://img.shields.io/badge/Status-MVP_Complete-22C55E?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Phase_2-F59E0B?style=flat-square)
 
 ## What's the idea?
 
@@ -18,32 +19,57 @@ Is it a fun engineering problem? Absolutely.
 
 ## ⚙️ How It Works
 
-GitAway takes a target commit time, monitors the local
-system clock, and automatically executes Git commands
-when the scheduled time is reached.
+GitAway accepts a target commit time in 24-hour
+format (HH MM SS), detaches from the terminal using
+the native Windows API, and monitors the local
+system clock to execute scheduled Git commands.
 
-## ✅ MVP Complete
+Following a successful commit and push, GitAway
+continues running in preparation for its next
+daily execution.
 
-- Accepts a user-defined commit time.
-- Monitors the local system clock.
-- Automatically creates a scheduled empty commit.
-- Executes a Git push to the remote repository.
+## ✅ Phase 1 — MVP Complete
 
-The core automation is now functional.
+- [x] User-defined commit time
+- [x] Local system clock monitoring
+- [x] Automated scheduled commits
+- [x] Automated Git push
 
-## 🚧 What's Next?
+## 🚧 Phase 2 — Background Execution
+
+- [x] Native Windows background execution
+- [x] Execution independent of the terminal
+- [x] Successful unattended commit and push
+- [x] Daily recurring scheduling
+- [ ] Verify recurrence across consecutive days
+- [ ] Graceful process termination
+
+## 🔮 What's Next?
 
 GitAway is evolving from a proof of concept into a
 lightweight, configurable command-line utility.
 
-Planned features include:
+### Phase 3 — CLI & Configuration
 
-- Improved scheduling logic.
-- CPU-efficient execution.
-- Configurable repositories and commit messages.
-- Native CLI commands.
-- Background execution.
-- Recurring commit schedules.
-- Error handling and execution logs.
+- [ ] Native CLI commands
+- [ ] Configurable repository paths
+- [ ] Custom commit messages
+- [ ] Persistent user configuration
+
+### Phase 4 — Optimization & Reliability
+
+- [ ] CPU-efficient execution
+- [ ] Improved scheduling logic
+- [ ] Error handling and recovery
+- [ ] Execution logs
+- [ ] Sleep and wake cycle handling
+
+### Phase 5 — Distribution
+
+- [ ] Installation process
+- [ ] User documentation
+- [ ] GitHub release
+
+---
 
 Built for engineers who occasionally want to touch grass.
