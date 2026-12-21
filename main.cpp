@@ -7,17 +7,63 @@
 #include <cstdlib>
 // for free console
 #include <windows.h>
+// Termination logic: command-line argument comparison
+#include <string>
 using namespace std;
 
-int main(){
+int main(int argc, char* argv[]){
+
+    // Termination logic: shared Windows event
+    const char* eventName = "Local\\GitAwayStopEvent";
+
+    // Termination logic: handle stop command
+    if (argc > 1 && string(argv[1]) == "stop"){
+        HANDLE stopEvent = OpenEventA(
+            EVENT_MODIFY_STATE, FALSE, eventName
+        );
+
+        if (stopEvent == NULL){
+            cout << "Could not connect to GitAway." << endl;
+            return 1;
+        }
+
+        if (!SetEvent(stopEvent)){
+            cout << "Failed to signal GitAway." << endl;
+            CloseHandle(stopEvent);
+            return 1;
+        }
+
+        CloseHandle(stopEvent);
+        cout << "GitAway termination requested." << endl;
+        return 0;
+    }
+
     tm target = {};
     cout << "Please enter target commit time (HH MM SS, 24-hour format):" << endl;
     std::cin >> target.tm_hour >> target.tm_min >> target.tm_sec;
 
+    // Termination logic: create termination event
+    HANDLE stopEvent = CreateEventA(
+        NULL, TRUE, FALSE, eventName
+    );
+
+    if (stopEvent == NULL){
+        cout << "Failed to create termination event." << endl;
+        return 1;
+    }
+
+    // Termination logic: prevent multiple running instances
+    if (GetLastError() == ERROR_ALREADY_EXISTS){
+        cout << "GitAway is already running." << endl;
+        CloseHandle(stopEvent);
+        return 1;
+    }
+
     //bg process-ification
     FreeConsole();
 
-    while(true){
+    // Termination logic: run until stop event is signalled
+    while(WaitForSingleObject(stopEvent, 0) == WAIT_TIMEOUT){
         time_t t = time(NULL);
         tm *timePtr = localtime(&t);
 
@@ -43,7 +89,10 @@ int main(){
                 if (pushResult == 0){
                     cout << "Push Successful" << endl;
                     // Pause for 1 minute after the task completes
-                    std::this_thread::sleep_for(std::chrono::minutes(1));
+                    // Termination logic: make cooldown interruptible
+                    if (WaitForSingleObject(stopEvent, 60000) != WAIT_TIMEOUT){
+                        break;
+                    }
                 } else{
                     cout << "Push Failed" << endl;
                 }
@@ -51,5 +100,10 @@ int main(){
                 cout << "Commit Failed" << endl;
             } //break;
         }
-    } return 0;
+    }
+
+    // Termination logic: release event handle
+    CloseHandle(stopEvent);
+
+    return 0;
 }

@@ -41,8 +41,8 @@ daily execution.
 - [x] Execution independent of the terminal
 - [x] Successful unattended commit and push
 - [x] Daily recurring scheduling
-- [ ] Verify recurrence across consecutive days
-- [ ] Graceful process termination
+- [x] Verify recurrence across consecutive days
+- [x] Graceful process termination
 
 ## 🔮 What's Next?
 
