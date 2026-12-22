@@ -47,9 +47,13 @@ No terminal window needs to remain open.
 
 ### Stopping GitAway
 
-1. Open Windows Task Manager (`Ctrl + Shift + Esc`).
-2. Locate the GitAway executable.
-3. Select **End task**.
+Open PowerShell in the GitAway directory and run:
+
+```powershell
+.\main.exe stop
+```
+
+GitAway will receive a termination signal and gracefully exit its background process.
 
 ### ⚠️ Important
 
@@ -76,7 +80,7 @@ GitAway creates automated commits and is not a substitute for meaningful develop
 - [x] Successful unattended commit and push
 - [x] Daily recurring scheduling
 - [x] Verify recurrence across consecutive days
-- [x] Manual process termination
+- [x] Graceful process termination
 
 ## 🔮 What's Next?
 
@@ -85,7 +89,7 @@ GitAway is evolving from a functional proof of concept into a lightweight, confi
 ### Phase 3 — CLI & Configuration
 
 - [ ] Single-instance enforcement
-- [ ] Native CLI start/stop commands
+- [ ] Expanded native CLI commands
 - [ ] Configurable repository paths
 - [ ] Custom commit messages
 - [ ] Persistent user configuration
