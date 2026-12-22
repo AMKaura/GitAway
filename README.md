@@ -5,7 +5,7 @@
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Phase_2-F59E0B?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Phase_2_Complete-22C55E?style=flat-square)
 
 ## What's the idea?
 
@@ -19,14 +19,33 @@ Is it a fun engineering problem? Absolutely.
 
 ## ⚙️ How It Works
 
-GitAway accepts a target commit time in 24-hour
-format (HH MM SS), detaches from the terminal using
-the native Windows API, and monitors the local
-system clock to execute scheduled Git commands.
+GitAway accepts a target commit time in 24-hour format (HH MM SS), detaches from the terminal using the native Windows API, and monitors the local system clock to execute scheduled Git commands.
 
-Following a successful commit and push, GitAway
-continues running in preparation for its next
-daily execution.
+Following a successful commit and push, GitAway continues running in preparation for its next daily execution.
+
+## 🚀 Getting Started
+
+### Starting GitAway
+
+1. Run `main.exe`.
+2. Enter your desired daily commit time in 24-hour format (`HH MM SS`).
+3. GitAway will detach from the terminal and continue running in the background.
+
+No terminal window needs to remain open.
+
+### Stopping GitAway
+
+1. Open Windows Task Manager (`Ctrl + Shift + Esc`).
+2. Locate the GitAway executable.
+3. Select **End task**.
+
+### ⚠️ Important
+
+- Your computer must remain powered on and awake for scheduled commits to execute.
+- Closing the terminal or locking your computer will not interrupt GitAway.
+- Shutting down or restarting your computer will terminate GitAway.
+- Sleep and hibernation may cause scheduled commits to be missed.
+- An active internet connection is required for successful Git pushes.
 
 ## ✅ Phase 1 — MVP Complete
 
@@ -35,7 +54,7 @@ daily execution.
 - [x] Automated scheduled commits
 - [x] Automated Git push
 
-## 🚧 Phase 2 — Background Execution
+## ✅ Phase 2 — Background Execution Complete
 
 - [x] Native Windows background execution
 - [x] Execution independent of the terminal
@@ -46,8 +65,7 @@ daily execution.
 
 ## 🔮 What's Next?
 
-GitAway is evolving from a proof of concept into a
-lightweight, configurable command-line utility.
+GitAway is evolving from a proof of concept into a lightweight, configurable command-line utility.
 
 ### Phase 3 — CLI & Configuration
 
