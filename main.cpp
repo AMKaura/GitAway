@@ -12,6 +12,8 @@
 #include <string>
 //to check status
 #include <filesystem>
+//to format scheduled commit time
+#include <iomanip>
 
 using namespace std;
 
@@ -19,19 +21,64 @@ int main(int argc, char* argv[]){
 
     // Termination logic: shared Windows event
     const char* eventName = "Local\\GitAwayStopEvent";
-    
+
     //dynamically retrieving Local App Data location for GitAway
-    string statePath = string(getenv("LOCALAPPDATA")) + "\\GitAway\\gitaway.state";
-    
+    const char* localAppData = getenv("LOCALAPPDATA");
+
+    if (localAppData == nullptr){
+        cout << "Could not locate Local AppData." << endl;
+        return 1;
+    }
+
+    string directoryPath = string(localAppData) + "\\GitAway";
+    string statePath = directoryPath + "\\gitaway.state";
+
     // Check logic: handle status command
     if (argc > 1 && string(argv[1]) == "status"){
-        
-        if (filesystem::exists(statePath)){
-            //replace with file content
-            cout << "Directory exists" << endl;
-        } else {
-            cout << "No saved GitAway schedule found." << endl;
+
+        // Check whether GitAway is running
+        HANDLE stopEvent = OpenEventA(
+            SYNCHRONIZE, FALSE, eventName
+        );
+
+        if (stopEvent != NULL){
+            DWORD result = WaitForSingleObject(stopEvent, 0);
+
+            if (result == WAIT_TIMEOUT){
+                cout << "GitAway status: Running" << endl;
+            } else if (result == WAIT_OBJECT_0){
+                cout << "GitAway status: Stopping" << endl;
+            } else{
+                cout << "GitAway status: Unknown" << endl;
+            }
+
+            CloseHandle(stopEvent);
+        } else if (GetLastError() == ERROR_FILE_NOT_FOUND){
+            cout << "GitAway status: Stopped" << endl;
+        } else{
+            cout << "GitAway status: Unknown" << endl;
         }
+
+        // Retrieve saved commit time
+        ifstream stateFile(statePath);
+        tm savedTarget = {};
+
+        if (stateFile >> savedTarget.tm_hour
+                      >> savedTarget.tm_min
+                      >> savedTarget.tm_sec){
+
+            cout << "Scheduled commit time: "
+                 << setfill('0')
+                 << setw(2) << savedTarget.tm_hour << ":"
+                 << setw(2) << savedTarget.tm_min << ":"
+                 << setw(2) << savedTarget.tm_sec << endl;
+
+        } else{
+            cout << "No readable GitAway schedule found." << endl;
+        }
+
+        stateFile.close();
+        return 0;
     }
 
     // Termination logic: handle stop command
@@ -52,19 +99,24 @@ int main(int argc, char* argv[]){
         }
 
         CloseHandle(stopEvent);
-        //Need to complete
-        stateFile.close();
         cout << "GitAway termination requested." << endl;
         return 0;
     }
+
     // Instantiation logic: handle start command
     else if (argc > 1 && string(argv[1]) == "start"){
         tm target = {};
         cout << "Please enter target commit time (HH MM SS, 24-hour format):" << endl;
-        std::cin >> target.tm_hour >> target.tm_min >> target.tm_sec;
-        ofstream stateFile(statePath);
-        // Need to complete this to feed HH MM SS in file
-        stateFile << "Hello World";
+
+        // Validate user input
+        if (!(cin >> target.tm_hour >> target.tm_min >> target.tm_sec) ||
+            target.tm_hour < 0 || target.tm_hour > 23 ||
+            target.tm_min < 0 || target.tm_min > 59 ||
+            target.tm_sec < 0 || target.tm_sec > 59){
+
+            cout << "Invalid commit time." << endl;
+            return 1;
+        }
 
         // Termination logic: create termination event
         HANDLE stopEvent = CreateEventA(
@@ -83,6 +135,38 @@ int main(int argc, char* argv[]){
             return 1;
         }
 
+        // Create GitAway directory if it does not exist
+        error_code ec;
+        filesystem::create_directories(directoryPath, ec);
+
+        if (ec){
+            cout << "Failed to create GitAway directory." << endl;
+            CloseHandle(stopEvent);
+            return 1;
+        }
+
+        // Create state file
+        ofstream stateFile(statePath);
+
+        if (!stateFile){
+            cout << "Failed to create state file." << endl;
+            CloseHandle(stopEvent);
+            return 1;
+        }
+
+        // Write scheduled commit time to state file
+        stateFile << target.tm_hour << " "
+                  << target.tm_min << " "
+                  << target.tm_sec;
+
+        stateFile.close();
+
+        if (!stateFile){
+            cout << "Failed to save commit time." << endl;
+            CloseHandle(stopEvent);
+            return 1;
+        }
+
         //bg process-ification
         FreeConsole();
 
@@ -93,7 +177,7 @@ int main(int argc, char* argv[]){
 
             //Tester block!! for verifying structs
             /*std::cout << (target.tm_hour) << '-'
-                << (target.tm_min) << '-'
+                << target.tm_min << '-'
                 << target.tm_sec << '\n';
             */
 
@@ -130,5 +214,10 @@ int main(int argc, char* argv[]){
         CloseHandle(stopEvent);
 
         return 0;
+    }
+
+    else{
+        cout << "Usage: gitaway <start|stop|status>" << endl;
+        return 1;
     }
 }
