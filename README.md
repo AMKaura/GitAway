@@ -23,6 +23,8 @@ GitAway accepts a target commit time in 24-hour format (HH MM SS), detaches from
 
 Following a successful commit and push, GitAway continues running in preparation for its next daily execution.
 
+The scheduled commit time is stored locally, allowing users to retrieve it alongside the current execution status through native CLI commands.
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -31,29 +33,91 @@ Following a successful commit and push, GitAway continues running in preparation
 - Git installed and configured
 - A local Git repository with a configured remote
 - Git authentication configured for unattended pushes
-- A C++ compiler if building from source
+- A C++ compiler supporting C++17 or later
+
+### Installation
+
+1. Clone the GitAway repository.
+
+```bash
+git clone https://github.com/AMKaura/GitAway.git
+cd GitAway
+```
+
+2. Configure your target repository path in the Git commands within `main.cpp`.
+
+3. Compile GitAway.
+
+```bash
+g++ -std=c++17 main.cpp -o gitaway.exe
+```
+
+### Adding GitAway to PATH
+
+Adding GitAway to your PATH allows you to execute its commands from any directory.
+
+1. Search for **Edit environment variables for your account** in the Windows Start menu.
+2. Select `Path` under User variables.
+3. Click **Edit**, then **New**.
+4. Add the full path to the directory containing `gitaway.exe`.
+5. Save your changes and open a new terminal.
+
+Verify your installation:
+
+```powershell
+gitaway status
+```
 
 ### Starting GitAway
 
-1. Clone the GitAway repository.
-2. Configure your target repository path in the source code.
-3. Compile the program.
-4. Run `main.exe`.
-5. Enter your desired daily commit time in 24-hour format (`HH MM SS`).
+```powershell
+gitaway start
+```
+
+Enter your desired daily commit time in 24-hour format (`HH MM SS`).
 
 GitAway will detach from the terminal and continue running in the background.
 
 No terminal window needs to remain open.
 
-### Stopping GitAway
-
-Open PowerShell in the GitAway directory and run:
+### Checking GitAway Status
 
 ```powershell
-.\main.exe stop
+gitaway status
+```
+
+Example output:
+
+```text
+GitAway status: Running
+Scheduled commit time: 09:30:00
+```
+
+GitAway stores the scheduled commit time in:
+
+```text
+%LOCALAPPDATA%\GitAway\gitaway.state
+```
+
+The saved schedule remains accessible after termination.
+
+### Stopping GitAway
+
+```powershell
+gitaway stop
 ```
 
 GitAway will receive a termination signal and gracefully exit its background process.
+
+### Available Commands
+
+| Command | Description |
+|---|---|
+| `gitaway start` | Start the background scheduler |
+| `gitaway status` | Display execution status and saved commit time |
+| `gitaway stop` | Gracefully terminate the scheduler |
+
+If GitAway has not been added to PATH, these commands can also be executed from the installation directory using `.\gitaway.exe`.
 
 ### ⚠️ Important
 
@@ -62,7 +126,9 @@ GitAway will receive a termination signal and gracefully exit its background pro
 - Shutting down or restarting your computer will terminate GitAway.
 - Sleep and hibernation may cause scheduled commits to be missed.
 - An active internet connection is required for successful Git pushes.
-- Multiple simultaneous instances are not currently prevented. Only launch one instance at a time.
+- Only one scheduler instance can run within the current Windows session.
+- Saved schedules are not yet automatically resumed following a restart.
+- Use a dedicated repository to avoid unintentionally committing staged changes.
 
 GitAway creates automated commits and is not a substitute for meaningful development activity.
 
@@ -88,11 +154,13 @@ GitAway is evolving from a functional proof of concept into a lightweight, confi
 
 ### Phase 3 — CLI & Configuration
 
-- [ ] Single-instance enforcement
-- [ ] Expanded native CLI commands
+- [x] Single-instance enforcement
+- [x] Expanded native CLI commands (`start`, `stop`, `status`)
+- [x] Persistent scheduled commit time
+- [ ] Native version command
 - [ ] Configurable repository paths
 - [ ] Custom commit messages
-- [ ] Persistent user configuration
+- [ ] Complete persistent user configuration
 - [ ] Separate manual and automatic execution modes
 
 ### Phase 4 — Optimization & Reliability
