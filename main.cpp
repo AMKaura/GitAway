@@ -19,19 +19,18 @@ int main(int argc, char* argv[]){
 
     // Termination logic: shared Windows event
     const char* eventName = "Local\\GitAwayStopEvent";
-
+    
+    //dynamically retrieving Local App Data location for GitAway
+    string statePath = string(getenv("LOCALAPPDATA")) + "\\GitAway\\gitaway.state";
+    
     // Check logic: handle status command
     if (argc > 1 && string(argv[1]) == "status"){
-        //dynamically retrieving Local App Data location for GitAway
-        string statePath = string(getenv("LOCALAPPDATA")) + "\\GitAway\\gitaway.state";
+        
         if (filesystem::exists(statePath)){
             //replace with file content
             cout << "Directory exists" << endl;
         } else {
-            ofstream stateFile(statePath);
-            //problem is we need to write commit time here....
-            stateFile << "Hello World";
-            stateFile.close();
+            cout << "No saved GitAway schedule found." << endl;
         }
     }
 
@@ -53,6 +52,8 @@ int main(int argc, char* argv[]){
         }
 
         CloseHandle(stopEvent);
+        //Need to complete
+        stateFile.close();
         cout << "GitAway termination requested." << endl;
         return 0;
     }
@@ -61,6 +62,9 @@ int main(int argc, char* argv[]){
         tm target = {};
         cout << "Please enter target commit time (HH MM SS, 24-hour format):" << endl;
         std::cin >> target.tm_hour >> target.tm_min >> target.tm_sec;
+        ofstream stateFile(statePath);
+        // Need to complete this to feed HH MM SS in file
+        stateFile << "Hello World";
 
         // Termination logic: create termination event
         HANDLE stopEvent = CreateEventA(
