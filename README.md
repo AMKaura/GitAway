@@ -6,6 +6,7 @@
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-MVP_Complete-22C55E?style=flat-square)
+[![Release](https://img.shields.io/badge/Release-v0.1.0-22C55E?style=flat-square)](https://github.com/AMKaura/GitAway/releases/tag/v0.1.0)
 
 ## What's the idea?
 
