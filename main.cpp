@@ -10,6 +10,9 @@
 #include <windows.h>
 // Termination logic: command-line argument comparison
 #include <string>
+//to check status
+#include <filesystem>
+
 using namespace std;
 
 int main(int argc, char* argv[]){
@@ -18,7 +21,19 @@ int main(int argc, char* argv[]){
     const char* eventName = "Local\\GitAwayStopEvent";
 
     // Check logic: handle status command
-    if (argc > 1 && string(argv[1]) == "status"){}
+    if (argc > 1 && string(argv[1]) == "status"){
+        //dynamically retrieving Local App Data location for GitAway
+        string statePath = string(getenv("LOCALAPPDATA")) + "\\GitAway\\gitaway.state";
+        if (filesystem::exists(statePath)){
+            //replace with file content
+            cout << "Directory exists" << endl;
+        } else {
+            ofstream stateFile(statePath);
+            //problem is we need to write commit time here....
+            stateFile << "Hello World";
+            stateFile.close();
+        }
+    }
 
     // Termination logic: handle stop command
     else if (argc > 1 && string(argv[1]) == "stop"){
