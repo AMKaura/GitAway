@@ -61,23 +61,43 @@ int main(int argc, char* argv[]){
 
         // Retrieve saved commit time
         ifstream stateFile(statePath);
+
+        // Skip version information on first line
+        string version;
+        getline(stateFile, version);
+
         tm savedTarget = {};
 
         if (stateFile >> savedTarget.tm_hour
-                      >> savedTarget.tm_min
-                      >> savedTarget.tm_sec){
+                    >> savedTarget.tm_min
+                    >> savedTarget.tm_sec){
 
             cout << "Scheduled commit time: "
-                 << setfill('0')
-                 << setw(2) << savedTarget.tm_hour << ":"
-                 << setw(2) << savedTarget.tm_min << ":"
-                 << setw(2) << savedTarget.tm_sec << endl;
+                << setfill('0')
+                << setw(2) << savedTarget.tm_hour << ":"
+                << setw(2) << savedTarget.tm_min << ":"
+                << setw(2) << savedTarget.tm_sec << endl;
 
         } else{
             cout << "No readable GitAway schedule found." << endl;
         }
 
         stateFile.close();
+        return 0;
+    }
+
+    // Logic for status
+    else if (argc > 1 && string(argv[1]) == "--version"){
+        ifstream stateFile(statePath);
+        string version;
+
+        if (getline(stateFile, version)){
+            cout << "GitAway " << version << endl;
+        } else{
+            cout << "Could not retrieve GitAway version." << endl;
+            return 1;
+        }
+
         return 0;
     }
 
@@ -153,6 +173,8 @@ int main(int argc, char* argv[]){
             CloseHandle(stopEvent);
             return 1;
         }
+        // Write version
+        stateFile <<"v0.1.1"<<endl;
 
         // Write scheduled commit time to state file
         stateFile << target.tm_hour << " "
