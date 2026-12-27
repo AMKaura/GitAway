@@ -158,11 +158,9 @@ GitAway is evolving from a functional proof of concept into a lightweight, confi
 - [x] Single-instance enforcement
 - [x] Expanded native CLI commands (`start`, `stop`, `status`)
 - [x] Persistent scheduled commit time
-- [ ] Native version command
+- [x] Native version command
 - [ ] Configurable repository paths
 - [ ] Custom commit messages
-- [ ] Complete persistent user configuration
-- [ ] Separate manual and automatic execution modes
 
 ### Phase 4 — Optimization & Reliability
 
@@ -178,7 +176,7 @@ GitAway is evolving from a functional proof of concept into a lightweight, confi
 
 ### Phase 5 — Production Distribution
 
-- [ ] Simplified installation process
+- [ ] Installer
 - [ ] Comprehensive user documentation
 - [ ] Version 1.0 GitHub release
 
