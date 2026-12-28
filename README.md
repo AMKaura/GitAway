@@ -1,9 +1,6 @@
-<h1 align="center">
-  <a href="images/Abstract%20palm%20frond%20logo%20mark.png#gh-dark-mode-only">
-    <img src="images/Abstract%20palm%20frond%20logo%20mark.png#gh-dark-mode-only" width="64" alt="GitAway logo">
-  </a>
-  GitAway
-</h1>
+<p align="center">
+  <img src="images/GitAway-Brand-Lockup-Dark.png" width="100%" alt="GitAway — Take a break. Git won't.">
+</p>
 
 <p align="center">
   <strong>Take a break. Git won't.</strong>
