@@ -3,10 +3,6 @@
 </p>
 
 <p align="center">
-  <strong>Take a break. Git won't.</strong>
-</p>
-
-<p align="center">
   <img src="https://img.shields.io/badge/C++-22C55E?style=flat-square&logo=cplusplus&logoColor=white&labelColor=0D1117" alt="C++">
   <img src="https://img.shields.io/badge/Git-22C55E?style=flat-square&logo=git&logoColor=white&labelColor=0D1117" alt="Git">
   <img src="https://img.shields.io/badge/Platform-Windows-22C55E?style=flat-square&labelColor=0D1117" alt="Windows">
