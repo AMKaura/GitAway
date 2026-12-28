@@ -1,4 +1,4 @@
-# 🌴 GitAway
+# <img src="images/Abstract%20palm%20frond%20logo%20mark.png" width="40" alt=""> GitAway
 
 **Take a break. Git won't.**
 
