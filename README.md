@@ -5,7 +5,7 @@
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square)
-![Status](https://img.shields.io/badge/Status-MVP_Complete-22C55E?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Closed_Alpha-orange?style=flat-square)
 [![Release](https://img.shields.io/badge/Release-v0.1.0-22C55E?style=flat-square)](https://github.com/AMKaura/GitAway/releases/tag/v0.1.0)
 ![Downloads](https://img.shields.io/github/downloads/AMKaura/GitAway/total?style=flat-square&color=22C55E&labelColor=0D1117)
 
@@ -151,14 +151,14 @@ GitAway creates automated commits and is not a substitute for meaningful develop
 - [x] Verify recurrence across consecutive days
 - [x] Graceful process termination
 
-### Phase 3 — CLI & Configuration (pre-release)
+### ✅ Phase 3 — CLI & Configuration (pre-release)
 
 - [x] Single-instance enforcement
 - [x] Expanded native CLI commands (`start`, `stop`, `status`)
 - [x] Persistent scheduled commit time
 - [x] Native version command
 - [x] Configurable repository paths
-- [ ] Custom commit messages
+- [x] Custom commit messages
 
 ## 🔮 What's Next?
 
