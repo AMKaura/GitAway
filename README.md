@@ -117,6 +117,7 @@ GitAway will receive a termination signal and gracefully exit its background pro
 | `gitaway start` | Start the background scheduler |
 | `gitaway status` | Display execution status and saved commit time |
 | `gitaway stop` | Gracefully terminate the scheduler |
+| `gitaway --version` | Check GitAway version |
 
 If GitAway has not been added to PATH, these commands can also be executed from the installation directory using `.\gitaway.exe`.
 
@@ -159,7 +160,7 @@ GitAway is evolving from a functional proof of concept into a lightweight, confi
 - [x] Expanded native CLI commands (`start`, `stop`, `status`)
 - [x] Persistent scheduled commit time
 - [x] Native version command
-- [ ] Configurable repository paths
+- [x] Configurable repository paths
 - [ ] Custom commit messages
 
 ### Phase 4 — Optimization & Reliability
