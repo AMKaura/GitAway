@@ -150,11 +150,7 @@ GitAway creates automated commits and is not a substitute for meaningful develop
 - [x] Verify recurrence across consecutive days
 - [x] Graceful process termination
 
-## 🔮 What's Next?
-
-GitAway is evolving from a functional proof of concept into a lightweight, configurable command-line utility.
-
-### Phase 3 — CLI & Configuration
+### Phase 3 — CLI & Configuration (pre-release)
 
 - [x] Single-instance enforcement
 - [x] Expanded native CLI commands (`start`, `stop`, `status`)
@@ -163,7 +159,16 @@ GitAway is evolving from a functional proof of concept into a lightweight, confi
 - [x] Configurable repository paths
 - [ ] Custom commit messages
 
-### Phase 4 — Optimization & Reliability
+## 🔮 What's Next?
+
+GitAway is evolving from a configurable command-line utility, to a lightweight open source software.
+
+### Phase 4 — Production Distribution (open beta)
+
+- [ ] Installer
+- [ ] Comprehensive user documentation
+
+### Phase 5 — Optimization & Reliability
 
 - [ ] CPU-efficient execution
 - [ ] Improved scheduling logic
@@ -175,10 +180,9 @@ GitAway is evolving from a functional proof of concept into a lightweight, confi
 - [ ] Error handling and recovery
 - [ ] Execution logs
 
-### Phase 5 — Production Distribution
+### Phase 6 — Beta Feedback
 
-- [ ] Installer
-- [ ] Comprehensive user documentation
+- [ ] TBD
 - [ ] Version 1.0 GitHub release
 
 ---
