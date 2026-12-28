@@ -14,6 +14,8 @@
 #include <filesystem>
 //to format scheduled commit time
 #include <iomanip>
+//normalise path variables
+#include <algorithm>
 
 using namespace std;
 
@@ -137,6 +139,16 @@ int main(int argc, char* argv[]){
             cout << "Invalid commit time." << endl;
             return 1;
         }
+        //configurable repo paths
+        string repoPath;
+        cout << "Enter the repository path: " << endl;
+        getline(cin >> ws, repoPath);
+
+        // Remove double quotation marks
+        repoPath.erase(
+            remove(repoPath.begin(), repoPath.end(), '"'),
+            repoPath.end()
+        );
 
         // Termination logic: create termination event
         HANDLE stopEvent = CreateEventA(
@@ -206,14 +218,19 @@ int main(int argc, char* argv[]){
             if (timePtr->tm_hour == target.tm_hour &&
                 timePtr->tm_min == target.tm_min &&
                 timePtr->tm_sec == target.tm_sec){
-
-                int result = system("git -C \"C:/Users/arhaa/Documents/dummy\" commit --allow-empty -m \"GitAway test commit\"");
+                
+                
+                //string repoPath = "C:/Users/arhaa/Documents/dummy";
+                string commitCommand = "git -C \"" + repoPath +
+                    "\" commit --allow-empty -m \"GitAway test commit\"";
+                int result = system(commitCommand.c_str());
                 cout << result << endl;
 
                 if (result == 0){
                     cout << "Commit Made" << endl;
 
-                    int pushResult = system("git -C \"C:/Users/arhaa/Documents/dummy\" push");
+                    string pushCommand = "git -C \"" + repoPath + "\" push";
+                    int pushResult = system(pushCommand.c_str());
                     cout << pushResult << endl;
 
                     if (pushResult == 0){
