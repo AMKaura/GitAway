@@ -1,218 +1,54 @@
-<p align="center">
-  <img src="images/GitAway-Brand-Lockup-Dark.png" width="100%" alt="GitAway — Take a break. Git won't.">
-</p>
+# $\textcolor{#0D1117}{\textbf{Git}}\textcolor{#22C55E}{\textbf{Away}}$
 
-<p align="center">
-  <img src="https://img.shields.io/badge/C++-22C55E?style=flat-square&logo=cplusplus&logoColor=white&labelColor=0D1117" alt="C++">
-  <img src="https://img.shields.io/badge/Git-22C55E?style=flat-square&logo=git&logoColor=white&labelColor=0D1117" alt="Git">
-  <img src="https://img.shields.io/badge/Platform-Windows-22C55E?style=flat-square&labelColor=0D1117" alt="Windows">
-  <img src="https://img.shields.io/badge/Status-Closed_Alpha-22C55E?style=flat-square&labelColor=0D1117" alt="Status">
-  <a href="https://github.com/AMKaura/GitAway/releases/tag/v0.1.1-alpha">
-    <img src="https://img.shields.io/badge/Release-v0.1.1-22C55E?style=flat-square&labelColor=0D1117" alt="Release">
-  </a>
-  <img src="https://img.shields.io/github/downloads/AMKaura/GitAway/total?style=flat-square&color=22C55E&labelColor=0D1117" alt="Downloads">
-</p>
+$\textcolor{#0D1117}{\textsf{Take a break. Get lost.}}$
 
-<p align="center">
-  <a href="https://github.com/AMKaura/GitAway/releases/tag/v0.1.1-alpha">Download</a>
-  ·
-  <a href="#getting-started">Getting Started</a>
-  ·
-  <a href="#roadmap">Roadmap</a>
-  ·
-  <a href="https://github.com/AMKaura/GitAway/issues">Report an Issue</a>
-</p>
+![C++](https://img.shields.io/badge/C++-22C55E?style=flat-square&logo=cplusplus&logoColor=white&labelColor=0D1117)
+![Git](https://img.shields.io/badge/Git-22C55E?style=flat-square&logo=git&logoColor=white&labelColor=0D1117)
+![Windows](https://img.shields.io/badge/Platform-Windows-22C55E?style=flat-square&labelColor=0D1117)
+![Closed Alpha](https://img.shields.io/badge/Status-Closed_Alpha-22C55E?style=flat-square&labelColor=0D1117)
+[![Release](https://img.shields.io/github/v/release/AMKaura/GitAway?include_prereleases&style=flat-square&color=22C55E&labelColor=0D1117)](https://github.com/AMKaura/GitAway/releases)
+![Downloads](https://img.shields.io/github/downloads/AMKaura/GitAway/total?style=flat-square&color=22C55E&labelColor=0D1117)
+[![MIT License](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square&labelColor=0D1117)](LICENSE)
 
----
+**[Download](https://github.com/AMKaura/GitAway/releases)** · [Getting Started](#getting-started) · [Commands](#commands) · [Roadmap](#roadmap) · [Report an Issue](https://github.com/AMKaura/GitAway/issues)
 
-## What's the Idea?
-
-Ever wanted to go on vacation without watching your GitHub contribution graph turn grey?
-
-GitAway is a lightweight, open-source C++ utility designed to automate scheduled Git commits and pushes while you're away from your keyboard.
-
-Is it necessary? Probably not.
-
-Is it a fun engineering problem? Absolutely.
-
-## Features
-
-- Automated daily Git commits and pushes
-- Configurable scheduling, repository paths and commit messages
-- Native Windows background execution
-- Lightweight command-line interface
-- Single-instance enforcement
-- Local schedule persistence
-- Graceful process termination
-
-## How It Works
-
-GitAway accepts a target commit time in 24-hour format, a local repository path and a custom commit message.
-
-After validating the configuration, GitAway detaches from its console using the native Windows API and monitors the local system clock to execute the scheduled Git commands.
-
-Following a successful commit and push, GitAway continues running in preparation for its next daily execution.
-
-The scheduled commit time is stored locally and can be retrieved alongside the current execution status through the CLI.
-
----
+GitAway is a lightweight Windows utility that runs in the background and makes a daily Git commit and push. You choose the time, repository and commit message.
 
 ## Getting Started
 
-> [!NOTE]
-> GitAway is currently in closed alpha. Feedback and reproducible bug reports are welcome.
+You’ll need Git on Windows and a local repository with an upstream branch. Check that `git push` works in that repository without asking you to sign in.
 
-### Prerequisites
+> [!IMPORTANT]
+> Use a dedicated repository. GitAway creates an empty commit when nothing is staged. If you’ve staged changes, GitAway will commit and push them.
 
-- Windows
-- Git installed and configured
-- A local Git repository with a configured remote and upstream branch
-- Git authentication configured for unattended pushes
-
-### Download
-
-Download `gitaway.exe` directly from the current release:
-
-**[Download GitAway v0.1.1 — Closed Alpha](https://github.com/AMKaura/GitAway/releases/tag/v0.1.1-alpha)**
-
-Place the executable in a directory of your choice.
-
-No C++ compiler is required when using the precompiled executable.
-
-### Build from Source
-
-Alternatively, GitAway can be compiled from source using a Windows-compatible C++17 compiler.
-
-```bash
-git clone https://github.com/AMKaura/GitAway.git
-cd GitAway
-g++ -std=c++17 -O2 -static main.cpp -o gitaway.exe
-```
-
-### Adding GitAway to PATH
-
-Adding GitAway to PATH allows you to execute its commands from any directory.
-
-1. Search for **Edit environment variables for your account** in the Windows Start menu.
-2. Select `Path` under User variables.
-3. Click **Edit**, then **New**.
-4. Add the full path to the directory containing `gitaway.exe`.
-5. Save your changes and open a new terminal.
-
-If GitAway has not been added to PATH, its commands can be executed directly from the directory containing the executable:
+1. Download **`gitaway.exe`** from **Assets** on the [Releases page](https://github.com/AMKaura/GitAway/releases). You don’t need a compiler or the source code.
+2. Save the executable in a folder you plan to keep, such as `C:\Tools\GitAway`.
+3. Open PowerShell in that folder and run the following command.
 
 ```powershell
 .\gitaway.exe start
 ```
 
----
+Enter your local time in 24-hour format (`09 30 00` for 9:30 AM), paste the repository path and enter a commit message. Review the settings and type `y` to start. You can then close PowerShell.
 
-## Usage
+### Add GitAway to PATH (optional)
 
-### Start
+To run `gitaway` from any directory, search the Windows Start menu for **Edit environment variables for your account**. Under **User variables**, select **Path → Edit → New**. Add the folder containing `gitaway.exe`, save your changes and open a new terminal.
 
-```powershell
-gitaway start
-```
+## Commands
 
-GitAway will prompt you to configure your schedule, repository and commit message.
+Without PATH, run these commands from the executable’s folder using `.\gitaway.exe` in place of `gitaway`.
 
-Example:
-
-```text
-Please enter target commit time (HH MM SS, 24-hour format):
-09 30 00
-
-Enter the repository path:
-"C:\Users\Developer\Documents\Repository"
-
-Repository verified successfully.
-
-Enter your custom commit message:
-Automated daily commit
-
-Commit message validated successfully.
-
---- GitAway Configuration ---
-Repository: C:\Users\Developer\Documents\Repository
-Commit message: Automated daily commit
-Scheduled commit time: 09:30:00
-
-Start GitAway? (y/n): y
-
-GitAway initialized successfully.
-GitAway is now running in the background.
-```
-
-Once initialized, GitAway runs independently of its console.
-
-### Status
-
-```powershell
-gitaway status
-```
-
-Example:
-
-```text
-GitAway status: Running
-Scheduled commit time: 09:30:00
-```
-
-The scheduled commit time is stored locally at:
-
-```text
-%LOCALAPPDATA%\GitAway\gitaway.state
-```
-
-The saved schedule currently remains accessible after termination.
-
-### Stop
-
-```powershell
-gitaway stop
-```
-
-GitAway receives a termination signal and exits its background process.
-
-### Version
-
-```powershell
-gitaway --version
-```
-
-Example:
-
-```text
-GitAway v0.1.1
-```
-
-Version retrieval currently requires an existing GitAway state file.
-
-### Command Reference
-
-| Command | Description |
+| Command | What it does |
 |---|---|
-| `gitaway start` | Configure and start the background scheduler |
-| `gitaway status` | Display execution status and saved commit time |
-| `gitaway stop` | Gracefully terminate the scheduler |
-| `gitaway --version` | Display the saved GitAway version |
+| `gitaway start` | Configure and start the daily schedule. |
+| `gitaway status` | Show whether GitAway is running and the last saved commit time. |
+| `gitaway stop` | Ask the background scheduler to exit. |
+| `gitaway --version` | Show the GitAway version. |
 
----
+Only one scheduler can run per Windows session. To change the schedule, run `gitaway stop` and then `gitaway start`.
 
-## Important Considerations
-
-- Your computer must remain powered on and awake for scheduled commits to execute.
-- Locking your computer does not interrupt GitAway.
-- Shutting down or restarting your computer terminates GitAway.
-- Sleep and hibernation may cause scheduled commits to be missed.
-- An active internet connection is required for successful Git pushes.
-- Only one scheduler instance can run within the current Windows session.
-- Saved schedules are not yet automatically resumed following a restart.
-- Use a dedicated repository to avoid unintentionally committing staged changes.
-
-> [!IMPORTANT]
-> GitAway creates automated commits and is not a substitute for meaningful development activity.
+Keep your computer awake at the scheduled time and online for the push. Locking the screen is fine. Sleep or hibernation can cause a missed commit. After a restart, run `gitaway start` again. A saved time can still appear in `status` when the scheduler is stopped.
 
 ---
 
@@ -255,9 +91,9 @@ Version retrieval currently requires an existing GitAway state file.
 ![Next](https://img.shields.io/badge/Status-Up_Next-22C55E?style=flat-square&labelColor=0D1117)
 
 - [x] Fresh executable
-- [ ] Software license
+- [x] Software license
 - [ ] Automatic PATH registration
-- [ ] Clean uninstal (including PATH)
+- [ ] Clean uninstall (including PATH)
 - [ ] Branded installer
 - [ ] Test on clean Windows machine
 - [ ] Open beta release
@@ -283,17 +119,4 @@ Version retrieval currently requires an existing GitAway state file.
 
 ---
 
-## Feedback
-
-GitAway is actively being developed and tested.
-
-Found a bug or have a feature suggestion?
-
-[Open an Issue](https://github.com/AMKaura/GitAway/issues)
-
----
-
-<p align="center">
-  <strong>GitAway</strong><br>
-  Built for engineers who occasionally want to touch grass.
-</p>
+Built by [Arhaan Kaura](https://github.com/AMKaura) · [MIT License](LICENSE) · © 2026
