@@ -92,9 +92,9 @@ Keep your computer awake at the scheduled time and online for the push. Locking 
 
 - [x] Fresh executable
 - [x] Software license
-- [ ] Automatic PATH registration
-- [ ] Clean uninstall (including PATH)
-- [ ] Branded installer
+- [x] Automatic PATH registration
+- [x] Clean uninstall (including PATH)
+- [x] Branded installer
 - [ ] Test on clean Windows machine
 - [ ] Open beta release
 
