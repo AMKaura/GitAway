@@ -1,0 +1,27 @@
+GitAway is installed
+
+If you selected Add GitAway to PATH, open a new PowerShell window. Otherwise, open PowerShell in the installation folder and use .\gitaway.exe in place of gitaway.
+
+    gitaway --version
+
+Before you start
+
+Use a dedicated Git repository. GitAway commits and pushes any staged changes. If nothing is staged, it creates an empty commit.
+
+Make sure Git is installed and that you can run git push from that repository without a sign-in prompt.
+
+Start your daily schedule
+
+    gitaway start
+
+Enter your local time (for example, 09 30 00 for 9:30 AM), the full repository path and a commit message. Review the settings and type y to confirm.
+
+You can close PowerShell. Keep your PC awake and online at the scheduled time. After a restart, run gitaway start again.
+
+Manage your schedule
+
+    gitaway status    Check the scheduler and last saved time
+    gitaway stop      Stop the scheduler
+
+Help and feedback
+https://github.com/AMKaura/GitAway
