@@ -2,13 +2,13 @@
 
 $\textcolor{#0D1117}{\textsf{Take a break. Git won't.}}$
 
-![C++](https://img.shields.io/badge/C++-22C55E?style=flat-square&logo=cplusplus&logoColor=white&labelColor=0D1117)
-![Git](https://img.shields.io/badge/Git-22C55E?style=flat-square&logo=git&logoColor=white&labelColor=0D1117)
-![Windows](https://img.shields.io/badge/Platform-Windows-22C55E?style=flat-square&labelColor=0D1117)
-![Closed Alpha](https://img.shields.io/badge/Status-Closed_Alpha-22C55E?style=flat-square&labelColor=0D1117)
-[![Release](https://img.shields.io/github/v/release/AMKaura/GitAway?include_prereleases&style=flat-square&color=22C55E&labelColor=0D1117)](https://github.com/AMKaura/GitAway/releases)
-![Downloads](https://img.shields.io/github/downloads/AMKaura/GitAway/total?style=flat-square&color=22C55E&labelColor=0D1117)
-[![MIT License](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square&labelColor=0D1117)](LICENSE)
+![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square)
+![Closed Alpha](https://img.shields.io/badge/Status-Closed_Alpha-orange?style=flat-square)
+[![Release](https://img.shields.io/github/v/release/AMKaura/GitAway?include_prereleases&style=flat-square)](https://github.com/AMKaura/GitAway/releases)
+![Downloads](https://img.shields.io/github/downloads/AMKaura/GitAway/total?style=flat-square)
+[![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
 **[Download](https://github.com/AMKaura/GitAway/releases)** · [Getting Started](#getting-started) · [Commands](#commands) · [Roadmap](#roadmap) · [Report an Issue](https://github.com/AMKaura/GitAway/issues)
 
@@ -119,4 +119,4 @@ Keep your computer awake at the scheduled time and online for the push. Locking 
 
 ---
 
-Built by [Arhaan Kaura](https://github.com/AMKaura) for Engineer's who occasionally want to touch grass · [MIT License](LICENSE) · © 2026
+Built by [Arhaan Kaura](https://github.com/AMKaura) for Engineers who occasionally want to touch grass · [MIT License](LICENSE) · © 2026
