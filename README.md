@@ -254,8 +254,12 @@ Version retrieval currently requires an existing GitAway state file.
 
 ![Next](https://img.shields.io/badge/Status-Up_Next-22C55E?style=flat-square&labelColor=0D1117)
 
-- [ ] Installer
-- [ ] Comprehensive user documentation
+- [x] Fresh executable
+- [ ] Software license
+- [ ] Automatic PATH registration
+- [ ] Clean uninstal (including PATH)
+- [ ] Branded installer
+- [ ] Test on clean Windows machine
 - [ ] Open beta release
 
 ### Phase 5 — Optimization & Reliability

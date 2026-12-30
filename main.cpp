@@ -37,7 +37,7 @@ string quoteArgument(const string& value){
 }
 
 //Program Version
-constexpr std::string_view APP_VERSION = "1.0.0";
+constexpr std::string_view APP_VERSION = "0.2.0";
 
 int main(int argc, char* argv[]){
 
@@ -84,10 +84,6 @@ int main(int argc, char* argv[]){
         // Retrieve saved commit time
         ifstream stateFile(statePath);
 
-        // Skip version information on first line
-        //string version;
-        //getline(stateFile, version);
-
         tm savedTarget = {};
 
         if (stateFile >> savedTarget.tm_hour
@@ -110,11 +106,7 @@ int main(int argc, char* argv[]){
 
     // Logic for status
     else if (argc > 1 && string(argv[1]) == "--version"){
-        ifstream stateFile(statePath);
-        string version;
-
-        cout << "Running MyProgram version " << APP_VERSION << '\n';
-
+        cout << "Running GitAway version " << APP_VERSION << '\n';
         return 0;
     }
 
@@ -298,9 +290,6 @@ int main(int argc, char* argv[]){
             CloseHandle(stopEvent);
             return 1;
         }
-
-        // Write version
-        //stateFile << "v0.1.1" << endl;
 
         // Write scheduled commit time to state file
         stateFile << target.tm_hour << " "
