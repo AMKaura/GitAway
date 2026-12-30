@@ -5,50 +5,99 @@ $\textcolor{#0D1117}{\textsf{Take a break. Git won't.}}$
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square)
-![Closed Alpha](https://img.shields.io/badge/Status-Closed_Alpha-orange?style=flat-square)
+![Open Beta](https://img.shields.io/badge/Status-Open_Beta-22C55E?style=flat-square&labelColor=0D1117)
 [![Release](https://img.shields.io/github/v/release/AMKaura/GitAway?include_prereleases&style=flat-square)](https://github.com/AMKaura/GitAway/releases)
 ![Downloads](https://img.shields.io/github/downloads/AMKaura/GitAway/total?style=flat-square)
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
-**[Download](https://github.com/AMKaura/GitAway/releases)** · [Getting Started](#getting-started) · [Commands](#commands) · [Roadmap](#roadmap) · [Report an Issue](https://github.com/AMKaura/GitAway/issues)
+**[Download the Windows installer](https://github.com/AMKaura/GitAway/releases)** · [Getting Started](#getting-started) · [Commands](#commands) · [Roadmap](#roadmap) · [Report an Issue](https://github.com/AMKaura/GitAway/issues/new)
 
-GitAway is a lightweight Windows utility that runs in the background and makes a daily Git commit and push. You choose the time, repository and commit message.
+GitAway is a lightweight Windows utility that commits and pushes to a Git repository once a day. You choose the time, repository and commit message. GitAway runs in the background, even after you close your terminal.
 
 ## Getting Started
 
-You’ll need Git on Windows and a local repository with an upstream branch. Check that `git push` works in that repository without asking you to sign in.
+### 1. Prepare a repository
+
+You’ll need an x64-compatible Windows PC, Git for Windows and a local repository with an upstream branch. Make sure you can run `git push` in that repository without a sign-in prompt.
 
 > [!IMPORTANT]
-> Use a dedicated repository. GitAway creates an empty commit when nothing is staged. If you’ve staged changes, GitAway will commit and push them.
+> **Use a dedicated repository.** GitAway commits and pushes any changes you’ve staged. If nothing is staged, it creates and pushes an empty commit.
 
-1. Download **`gitaway.exe`** from **Assets** on the [Releases page](https://github.com/AMKaura/GitAway/releases). You don’t need a compiler or the source code.
-2. Save the executable in a folder you plan to keep, such as `C:\Tools\GitAway`.
-3. Open PowerShell in that folder and run the following command.
+### 2. Install GitAway
+
+If you’re upgrading from the alpha, run `gitaway stop` before installing. If you ran the old executable directly, use `.\gitaway.exe stop` in its folder.
+
+1. Open [Releases](https://github.com/AMKaura/GitAway/releases) and find the latest **Open Beta** release.
+2. Under **Assets**, download the Windows installer. Its filename starts with `GitAway-Setup` and ends in `.exe`. You can skip the source code archives.
+3. Run **GitAway Setup**, review the license and choose an installation folder.
+4. Leave **Add GitAway to PATH** checked to run `gitaway` from any directory. Click **Install** and finish setup.
+
+Open a **new PowerShell window** from the Start menu and check the installed version.
 
 ```powershell
-.\gitaway.exe start
+gitaway --version
 ```
 
-Enter your local time in 24-hour format (`09 30 00` for 9:30 AM), paste the repository path and enter a commit message. Review the settings and type `y` to start. You can then close PowerShell.
+If you unchecked **Add GitAway to PATH**, open PowerShell in the installation folder and use `.\gitaway.exe` in place of `gitaway` throughout this guide.
 
-### Add GitAway to PATH (optional)
+<details>
+<summary>PowerShell can’t find GitAway or shows an older version</summary>
 
-To run `gitaway` from any directory, search the Windows Start menu for **Edit environment variables for your account**. Under **User variables**, select **Path → Edit → New**. Add the folder containing `gitaway.exe`, save your changes and open a new terminal.
+Open a fresh PowerShell window and run the following command to see which copies PowerShell finds.
+
+```powershell
+Get-Command gitaway -All
+```
+
+If an older copy appears first, run `.\gitaway.exe --version` from the new installation folder to verify the update. If you previously added a dedicated GitAway folder to your user PATH, remove the old entry and open a new PowerShell window.
+
+</details>
+
+### 3. Start your daily schedule
+
+```powershell
+gitaway start
+```
+
+Enter the following when prompted.
+
+| Setting | Example |
+|---|---|
+| Local time in 24-hour format (`HH MM SS`) | `09 30 00` for 9:30 AM |
+| Full path to your local repository | `C:\Users\Arhaan\Documents\GitAwayTest` |
+| Commit message | `Daily GitAway commit` |
+
+Review your settings and type `y` to confirm. Run `gitaway status` to check that the scheduler is running and the saved time is correct. You can now close PowerShell.
+
+> [!TIP]
+> For your first test, pick a time a few minutes from now. After it passes, check the commit history on your remote repository to confirm the push worked.
 
 ## Commands
 
-Without PATH, run these commands from the executable’s folder using `.\gitaway.exe` in place of `gitaway`.
-
 | Command | What it does |
 |---|---|
-| `gitaway start` | Configure and start the daily schedule. |
-| `gitaway status` | Show whether GitAway is running and the last saved commit time. |
+| `gitaway start` | Configure and start a daily schedule. |
+| `gitaway status` | Show the scheduler’s current state and last saved commit time. |
 | `gitaway stop` | Ask the background scheduler to exit. |
 | `gitaway --version` | Show the GitAway version. |
 
-Only one scheduler can run per Windows session. To change the schedule, run `gitaway stop` and then `gitaway start`.
+Only one scheduler can run per Windows session. To change the time, repository or message, run `gitaway stop`, wait for `gitaway status` to show that it has stopped, then run `gitaway start` again.
 
-Keep your computer awake at the scheduled time and online for the push. Locking the screen is fine. Sleep or hibernation can cause a missed commit. After a restart, run `gitaway start` again. A saved time can still appear in `status` when the scheduler is stopped.
+### Open Beta limitations
+
+- Keep your PC awake at the scheduled time and online for the push. You can lock the screen. Sleep or hibernation can cause a missed commit.
+- After restarting Windows, run `gitaway start` again.
+- A saved time can still appear in `gitaway status` when the scheduler is stopped. Check the running state to see whether the schedule is active.
+
+## Uninstall
+
+Run `gitaway stop` and wait for the scheduler to exit. In Windows, open **Settings → Apps → Installed apps**, find **GitAway** and select **Uninstall**.
+
+The uninstaller removes GitAway and the PATH entry it added. It leaves your repositories, saved scheduler state and any manually added PATH entries intact.
+
+## Beta Feedback
+
+[Open an issue](https://github.com/AMKaura/GitAway/issues/new) with your Windows version, the output of `gitaway --version`, the steps you took and what happened. Please remove private repository names, local paths and credentials from any output or screenshots you share.
 
 ---
 
@@ -76,7 +125,7 @@ Keep your computer awake at the scheduled time and online for the push. Locking 
 
 ### Phase 3 — CLI & Configuration
 
-![Complete](https://img.shields.io/badge/Status-Closed_Alpha-22C55E?style=flat-square&labelColor=0D1117)
+![Complete](https://img.shields.io/badge/Status-Complete-22C55E?style=flat-square&labelColor=0D1117)
 
 - [x] Single-instance enforcement
 - [x] Expanded native CLI commands
@@ -88,15 +137,15 @@ Keep your computer awake at the scheduled time and online for the push. Locking 
 
 ### Phase 4 — Production Distribution
 
-![Next](https://img.shields.io/badge/Status-Up_Next-22C55E?style=flat-square&labelColor=0D1117)
+![In Progress](https://img.shields.io/badge/Status-In_Progress-22C55E?style=flat-square&labelColor=0D1117)
 
 - [x] Fresh executable
 - [x] Software license
 - [x] Automatic PATH registration
-- [x] Clean uninstall (including PATH)
-- [x] Branded installer
-- [ ] Test on clean Windows machine
-- [ ] Open beta release
+- [x] Clean uninstall (including installer-added PATH entry)
+- [x] Branded Windows installer
+- [ ] Test on a clean Windows machine
+- [ ] Publish the Open Beta installer
 
 ### Phase 5 — Optimization & Reliability
 
@@ -119,4 +168,4 @@ Keep your computer awake at the scheduled time and online for the push. Locking 
 
 ---
 
-Built by [Arhaan Kaura](https://github.com/AMKaura) for Engineers who occasionally want to touch grass · [MIT License](LICENSE) · © 2026
+Built by [Arhaan Kaura](https://github.com/AMKaura) for engineers who occasionally want to touch grass · [MIT License](LICENSE) · © 2026
