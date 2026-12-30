@@ -1,6 +1,6 @@
 # $\textcolor{#0D1117}{\textbf{Git}}\textcolor{#22C55E}{\textbf{Away}}$
 
-$\textcolor{#0D1117}{\textsf{Take a break. Get lost.}}$
+$\textcolor{#0D1117}{\textsf{Take a break. Git won't.}}$
 
 ![C++](https://img.shields.io/badge/C++-22C55E?style=flat-square&logo=cplusplus&logoColor=white&labelColor=0D1117)
 ![Git](https://img.shields.io/badge/Git-22C55E?style=flat-square&logo=git&logoColor=white&labelColor=0D1117)
@@ -119,4 +119,4 @@ Keep your computer awake at the scheduled time and online for the push. Locking 
 
 ---
 
-Built by [Arhaan Kaura](https://github.com/AMKaura) · [MIT License](LICENSE) · © 2026
+Built by [Arhaan Kaura](https://github.com/AMKaura) for Engineer's who occasionally want to touch grass · [MIT License](LICENSE) · © 2026
