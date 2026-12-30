@@ -36,6 +36,9 @@ string quoteArgument(const string& value){
     return "\"" + value + string(trailingBackslashes, '\\') + "\"";
 }
 
+//Program Version
+constexpr std::string_view APP_VERSION = "1.0.0";
+
 int main(int argc, char* argv[]){
 
     // Termination logic: shared Windows event
@@ -82,8 +85,8 @@ int main(int argc, char* argv[]){
         ifstream stateFile(statePath);
 
         // Skip version information on first line
-        string version;
-        getline(stateFile, version);
+        //string version;
+        //getline(stateFile, version);
 
         tm savedTarget = {};
 
@@ -110,12 +113,7 @@ int main(int argc, char* argv[]){
         ifstream stateFile(statePath);
         string version;
 
-        if (getline(stateFile, version)){
-            cout << "GitAway " << version << endl;
-        } else{
-            cout << "Could not retrieve GitAway version." << endl;
-            return 1;
-        }
+        cout << "Running MyProgram version " << APP_VERSION << '\n';
 
         return 0;
     }
@@ -302,7 +300,7 @@ int main(int argc, char* argv[]){
         }
 
         // Write version
-        stateFile << "v0.1.1" << endl;
+        //stateFile << "v0.1.1" << endl;
 
         // Write scheduled commit time to state file
         stateFile << target.tm_hour << " "
